@@ -1,5 +1,5 @@
 // frontend/app.js
-const BACKEND_URL = 'http://localhost:5000'; // CHANGE THIS LATER FOR DEPLOYMENT!
+const BACKEND_URL = 'https://swipematchgame.onrender.com'; // CHANGE THIS LATER FOR DEPLOYMENT!
 let socket = null;
 let sessionId = null;
 let userRole = null;

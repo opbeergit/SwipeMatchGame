@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual Swipe Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <h1>Dual Swipe Match</h1>
+        
+        <div id="lobby-screen" class="screen active">
+            <button id="create-game-btn">Create New Game</button>
+            <hr>
+            <input type="text" id="join-id-input" placeholder="Enter Game ID">
+            <button id="join-game-btn">Join Game</button>
+            <p id="game-id-display"></p>
+        </div>
+
+        <div id="swipe-screen" class="screen">
+            <h2 id="image-counter">Image 1/30</h2>
+            <div id="card-container">
+                </div>
+            <div class="controls">
+                <button id="swipe-left-btn">❌ NO</button>
+                <button id="swipe-right-btn">✅ YES</button>
+            </div>
+            <p id="waiting-message" class="hidden">Waiting for friend to finish...</p>
+        </div>
+
+        <div id="results-screen" class="screen">
+            <h2>🎉 Your Matches! 🎉</h2>
+            <p>You both swiped YES on these:</p>
+            <div id="matches-container">
+                </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

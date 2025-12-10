@@ -43,6 +43,7 @@ function initializeSocket() {
     });
     
     socket.on('game-ready', () => {
+		gameIdDisplay.innerHTML = '';
         switchScreen(swipeScreen);
         renderCard(imageList[currentImageIndex]);
     });
@@ -61,6 +62,10 @@ async function createGame() {
         const response = await fetch(`${BACKEND_URL}/api/session/create`, { method: 'POST' });
         const data = await response.json();
         sessionId = data.sessionId;
+		gameIdDisplay.innerHTML = `
+            <h2>Game ID: <strong>${sessionId}</strong></h2>
+            <p>Share this code with your friend. Waiting for them to join...</p>
+        `;
         gameIdDisplay.textContent = `Share this ID: ${sessionId}`;
         await joinGame(sessionId); 
 
@@ -92,6 +97,11 @@ async function joinGame(id) {
         userRole = data.userRole;
         totalImages = data.totalImages;
         imageList = data.images;
+		
+		gameIdDisplay.innerHTML = `
+            <h2>Joined Game ID: <strong>${sessionId}</strong></h2>
+            <p>Status: Waiting for both players to connect...</p>
+        `;
 
         gameIdDisplay.textContent = `Joined Game ID: ${sessionId} as ${userRole}. Waiting...`;
 
